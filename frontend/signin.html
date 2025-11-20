@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainstorm Platform - Sign In</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Socket.io -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+
+  <!-- Your script -->
+  <script defer src="script.js"></script>
+
+  <!-- Lottie -->
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+  <style>
+    body {
+      background: url("./assets/image3.png") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header id="header" class=" flex justify-between items-center">
+    <nav id="nav" class="space-x-4">
+<button id="homeBtn" 
+  class="p-3 text-white font-bold hover:text-orange-400 transition">
+  <!-- Heroicons solid home icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       fill="currentColor" viewBox="0 0 24 24" 
+       class="w-6 h-6">
+    <path d="M2.25 12l8.955-8.955c.44-.44 1.15-.44 1.59 0L21.75 12h-2.25v8.25c0 
+             .621-.504 1.125-1.125 1.125H14.25a1.125 1.125 0 
+             01-1.125-1.125V15a1.125 1.125 0 
+             00-1.125-1.125h-2.25A1.125 1.125 0 
+             008.625 15v5.25c0 .621-.504 1.125-1.125 
+             1.125H4.5A1.125 1.125 0 
+             013.375 20.25V12H2.25z"/>
+  </svg>
+</button>      
+      <button id="dashboardBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Dashboard</button>
+      <button id="mySessionsBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">My Sessions</button>
+      <button id="publicSessionsBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Public Sessions</button>
+      <button id="logoutBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow flex items-center justify-center">
+    <section id="home" class="section w-full max-w-5xl p-6">
+      <div class="grid md:grid-cols-2 gap-8 items-center ">
+
+        <!-- Left Side (Form) -->
+        <div>
+          <div class="flex space-x-8 mb-8">
+            <button class="border-b-2 border-black font-semibold">Login</button>
+            <button onclick="window.location.href='signup.html'" class="text-gray-400 border-b-2 border-transparent">Sign up</button>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Email Input -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500">👤</span>
+              <input type="email" id="signInEmail" placeholder="Enter email" required 
+                     class="w-full bg-transparent outline-none px-3" />
+            </div>
+
+            <!-- Password Input -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500">🔒</span>
+              <input type="password" id="signInPassword" placeholder="Enter password" required 
+                     class="w-full bg-transparent outline-none px-3" />
+              <span class="cursor-pointer">👁️</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center mt-5">
+            <a href="#" class="text-sm text-gray-600">Forget password?</a>
+            <button id="submitSignIn" class="bg-[#fa9351] text-white px-6 py-2 rounded-full shadow-md">
+              Login
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side (Lottie Animation) -->
+        <div class="flex justify-center items-center">
+          <dotlottie-wc 
+            src="https://lottie.host/50ff4247-7c71-43ac-b91c-7758bc6e17b7/fUgCGd6Ke5.lottie" 
+            style="width: 400px; height: 400px;" 
+            autoplay loop>
+          </dotlottie-wc>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

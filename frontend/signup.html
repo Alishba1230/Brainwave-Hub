@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainstorm Platform - Sign Up</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Socket.io -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+
+  <!-- Your script -->
+  <script defer src="script.js"></script>
+
+  <!-- Lottie -->
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+  <style>
+    body {
+      background: url("assets/image3.png") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header id="header" class="p-4  flex justify-between items-center">
+    <nav id="nav" class="space-x-4">
+<button id="homeBtn" 
+  class="p-3 text-white font-bold hover:text-orange-400 transition">
+  <!-- Heroicons solid home icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" 
+       fill="currentColor" viewBox="0 0 24 24" 
+       class="w-6 h-6">
+    <path d="M2.25 12l8.955-8.955c.44-.44 1.15-.44 1.59 0L21.75 12h-2.25v8.25c0 
+             .621-.504 1.125-1.125 1.125H14.25a1.125 1.125 0 
+             01-1.125-1.125V15a1.125 1.125 0 
+             00-1.125-1.125h-2.25A1.125 1.125 0 
+             008.625 15v5.25c0 .621-.504 1.125-1.125 
+             1.125H4.5A1.125 1.125 0 
+             013.375 20.25V12H2.25z"/>
+  </svg>
+</button>         <button id="dashboardBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Dashboard</button>
+      <button id="mySessionsBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">My Sessions</button>
+      <button id="publicSessionsBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Public Sessions</button>
+      <button id="logoutBtn" class="hidden px-3 py-1 rounded hover:bg-gray-200">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow flex items-center justify-center">
+    <section id="home" class="section w-full max-w-5xl p-6">
+      <div class="grid md:grid-cols-2 gap-8 items-center ">
+
+        <!-- Left Side (Form) -->
+        <div>
+          <!-- Tabs -->
+          <div class="flex space-x-6 mb-6">
+            <button onclick="window.location.href='signin.html'" class="text-gray-400 border-b-2 border-transparent">Login</button>
+            <button class="border-b-2 border-black font-semibold">Sign up</button>
+          </div>
+
+          <h2 class="text-xl font-semibold mb-6">Create Account</h2>
+
+          <div class="space-y-5">
+            <!-- Username -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500 pr-3">👤</span>
+              <input type="text" id="signUpName" placeholder="Enter username" required
+                     class="w-full bg-transparent outline-none" />
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500 pr-3">✉️</span>
+              <input type="email" id="signUpEmail" placeholder="Enter Email" required
+                     class="w-full bg-transparent outline-none" />
+            </div>
+
+            <!-- Password -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500 pr-3">🔒</span>
+              <input type="password" id="signUpPassword" placeholder="Enter password" required
+                     class="w-full bg-transparent outline-none" />
+              <span class="cursor-pointer pl-3">👁️</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-center bg-white rounded-full shadow px-4 py-2">
+              <span class="text-gray-500 pr-3">📞</span>
+              <input type="tel" id="signUpPhone" placeholder="Enter phone number" required
+                     class="w-full bg-transparent outline-none" />
+            </div>
+          </div>
+
+          <!-- Sign Up Button -->
+          <div class="mt-6">
+            <button id="submitSignUp" class="bg-[#fa9351] text-white px-8 py-2 rounded-full shadow-md">
+              Sign up
+            </button>
+          </div>
+
+          <!-- Already have an account -->
+          <p class="mt-4 text-sm">
+            Already have an account?
+            <a href="signin.html" class="text-[#fa9351] font-medium">Login</a>
+          </p>
+        </div>
+
+        <!-- Right Side (Lottie Animation) -->
+        <div class="flex justify-center items-center">
+          <dotlottie-wc 
+            src="https://lottie.host/50ff4247-7c71-43ac-b91c-7758bc6e17b7/fUgCGd6Ke5.lottie" 
+            style="width: 400px; height: 400px;" 
+            autoplay loop>
+          </dotlottie-wc>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

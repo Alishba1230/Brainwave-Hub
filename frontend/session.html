@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .hover-effect:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .modal-content {
+      background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e);
+      border-radius: 10px;
+      padding: 20px;
+      width: 400px;
+      margin: 10% auto;
+      color: white;
+    }
+    #connectionStatus {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[#fff6f9] min-h-screen flex justify-center items-center">
+  <div class="w-full h-screen grid grid-cols-[260px_1fr_280px] gap-6 p-6">
+    <!-- Left Sidebar -->
+    <aside class="w-64 p-6 flex flex-col justify-between rounded-3xl" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5);">
+      <div>
+        <h2 class="text-xl font-bold" id="sessionUserName">Hello [User]! 👋</h2>
+        <p class="text-sm opacity-80" id="sessionUserEmail">[Email]</p> <!-- Updated from sessionUserRole to sessionUserEmail -->
+        <div class="mt-4 bg-white/40 p-3 rounded-xl">
+          <p class="text-sm">Session:</p>
+          <p class="font-semibold" id="sessionTitle">Loading...</p>
+          <p class="text-sm mt-2">Ideas shared: <span class="font-bold" id="ideaCount">0</span></p>
+        </div>
+      </div>
+      <div>
+        <button id="endSessionBtn" class="w-full py-2 text-white font-semibold rounded-xl flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e);">
+          <i class="fa-solid fa-door-open"></i> End Session
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 bg-[#fffafc] overflow-y-auto">
+      <div class="text-white p-6 rounded-2xl shadow" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5);">
+        <h2 class="text-2xl font-bold" id="sessionTitleMain">Loading...</h2>
+        <p class="mt-1" id="sessionDescription">Loading...</p>
+        <p class="mt-2 font-semibold" id="sessionCreator">Led by [Creator] · [Role]</p>
+        <div class="mt-4 flex gap-4">
+          <span class="bg-white/30 px-4 py-2 rounded-xl flex items-center gap-2" id="participantCount">
+            <i class="fa-solid fa-users"></i> 0 Participants
+          </span>
+          <span class="bg-white/30 px-4 py-2 rounded-xl flex items-center gap-2" id="ideaCountMain">
+            <i class="fa-solid fa-lightbulb"></i> 0 Ideas
+          </span>
+        </div>
+      </div>
+<!-- AI Insights Div (New) -->
+      <div id="aiInsightsDiv" class="mb-6"></div>
+      <!-- Ideas Grid -->
+      <div id="ideasContainer" class="grid grid-cols-3 gap-6 mt-6"></div>
+
+      <!-- Idea Submission -->
+      <div class="mt-6 p-4 rounded-2xl flex gap-4" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5);">
+        <input id="ideaTitleInput" type="text" placeholder="Idea title..." class="flex-1 p-3 rounded-xl border">
+        <input id="ideaDescriptionInput" type="text" placeholder="Describe your idea..." class="flex-1 p-3 rounded-xl border">
+        <button id="submitIdea" class="text-white px-6 py-3 rounded-xl flex items-center gap-2" style="background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e);">
+          <i class="fa-solid fa-paper-plane"></i> Submit
+        </button>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="w-72 p-6 rounded-3xl shadow flex flex-col justify-between" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5);">
+      <div>
+        <h3 class="text-lg font-semibold">Actions</h3>
+        <button id="generateReportBtn" class="w-full mt-4 py-2 rounded-xl text-white flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e);">
+          <i class="fa-solid fa-chart-column"></i> Generate Report
+        </button>
+        <button id="mindmapViewBtn" class="w-full mt-3 py-2 rounded-xl text-white flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e);">
+          <i class="fa-solid fa-diagram-project"></i> Mind Map View
+        </button>
+
+        <!-- Engagement Comparative Chart -->
+        <div class="mt-6 text-center">
+          <h4 class="font-semibold mb-3">Engagement Comparison</h4>
+          <canvas id="engagementChart"></canvas>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modals -->
+  <div id="commentModal" class="modal">
+    <div class="modal-content">
+      <h3 class="font-bold mb-2">Comments</h3>
+      <div id="commentList" class="mb-4"></div>
+      <input id="commentInput" type="text" placeholder="Add a comment..." class="w-full p-2 mb-2 rounded-lg border border-white text-black" style="text-decoration-color: black;">
+      <button id="submitComment" class="px-4 py-2 rounded-lg text-white" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5)">Add Comment</button>
+    </div>
+  </div>
+  <div id="refineModal" class="modal">
+    <div class="modal-content">
+      <h3 class="font-bold mb-2">Refinements</h3>
+      <div id="refineList" class="mb-4"></div>
+      <input id="refinedIdea" type="text" placeholder="Refined Idea" class="w-full p-2 mb-2 rounded-lg border border-white text-black" style="text-decoration-color: black;">
+      <textarea id="refinedDescription" placeholder="Refined Description" class="w-full p-2 mb-2 rounded-lg border border-white text-black" rows="2"></textarea>
+      <button id="submitRefine" class="px-4 py-2 rounded-lg text-white" style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5)">Add Refinement</button>
+    </div>
+  </div>
+
+  <!-- Connection Status -->
+  <div id="connectionStatus" class="hidden">WebSocket Status</div>
+
+  <!-- Chart Script -->
+  <script>
+    const ctx = document.getElementById('engagementChart').getContext('2d');
+    const engagementChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Ideas', 'Votes', 'Comments'],
+        datasets: [
+          {
+            label: 'You',
+            data: [0, 0, 0], // Will be updated dynamically
+            borderColor: '#fd9d2e',
+            backgroundColor: '#fd9d2e44',
+            fill: true,
+            tension: 0.4,
+            pointStyle: 'circle',
+            pointRadius: 6,
+            pointBackgroundColor: '#fd9d2e'
+          },
+          {
+            label: 'Others (Avg)',
+            data: [0, 0, 0], // Will be updated dynamically
+            borderColor: '#8b5cf6',
+            backgroundColor: '#8b5cf644',
+            fill: true,
+            tension: 0.4,
+            pointStyle: 'triangle',
+            pointRadius: 6,
+            pointBackgroundColor: '#8b5cf6'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: '#444',
+              font: { size: 12 }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#555' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#555' }
+          }
+        }
+      }
+    });
+
+    // Function to update chart data
+    window.updateEngagementChart = function(userData, avgData) {
+      engagementChart.data.datasets[0].data = userData;
+      engagementChart.data.datasets[1].data = avgData;
+      engagementChart.update();
+    };
+  </script>
+</body>
+</html>

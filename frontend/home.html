@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainwave Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie Player -->
+  <script
+  src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.0/dist/dotlottie-wc.js"
+  type="module"
+></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script defer src="script.js"></script>
+  <style>
+
+       .hidden { display: none; }
+        .section { margin: 20px 0; }
+        button, input, textarea { margin: 5px; }
+        ul { list-style-type: none; padding: 0; }
+ 
+    .glossy-btn {
+      transition: all 0.3s ease;
+    }
+    .glossy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+  /* Pan animation for text */
+/* Pan animation for text */
+@keyframes pan {
+  0% { transform: translateX(-50px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.animate-pan {
+  opacity: 0; /* initially hidden */
+  animation: pan 1s ease-out forwards; /* keep final state */
+}
+
+/* Pop animation for buttons */
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; } /* ensure visible */
+}
+
+.animate-pop {
+  opacity: 0; /* initially hidden */
+  animation: pop 0.5s ease-out forwards; /* keep final state */
+}
+
+
+   @keyframes rise {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-rise {
+  animation: rise 0.9s ease-out forwards;
+}
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+    <header id="header">
+        <!-- <h1>Brainstorm Platform</h1> -->
+        <nav id="nav">
+    <button id="homeBtn" class="hidden">Home</button>
+    <button id="dashboardBtn" class="hidden">Dashboard</button>
+    <button id="mySessionsBtn" class="hidden">My Sessions</button>
+    <button id="publicSessionsBtn" class="hidden">Public Sessions</button>
+    <button id="logoutBtn" class="hidden">Logout</button>
+</nav>
+    </header>
+
+  <main>
+<section id="home" class="section">
+  <!-- Hero Section (1st) -->
+  <section class="w-full min-h-screen flex flex-col" style="background: linear-gradient(180deg, #ffe4f2, #f8d5f2, #fde2f6);">
+    
+    <!-- Navbar -->
+    <header class="flex items-center justify-between px-6 py-4 relative z-10">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <div class="w-6 h-6 bg-orange-500 rotate-45 rounded-sm shadow-md"></div>
+        <span class="font-bold text-lg">Brainwave Hub</span>
+      </div>
+      
+      <!-- Nav links -->
+      <nav class="hidden md:flex space-x-6 text-gray-700">
+        <a href="#" class="hover:text-black">Product</a>
+        <a href="#" class="hover:text-black">Solution</a>
+        <a href="#" class="hover:text-black">Pricing</a>
+        <a href="#" class="hover:text-black">Resources</a>
+      </nav>
+      
+      <!-- Buttons -->
+      <div class="flex items-center space-x-3">
+        <button  class="px-4 py-2 rounded-full text-sm text-gray-800 shadow glossy-btn" style="background-color: #e6c9ff;">
+          Sign in
+        </button>
+        <button  class="px-4 py-2 rounded-full text-white font-semibold shadow glossy-btn" style="background-color: #fa9351;">
+          Get Started
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Content -->
+    <div class="flex flex-col md:flex-row items-center justify-between px-8 md:px-20 py-5 flex-grow relative z-10">
+      
+      <!-- Left text -->
+      <div class="max-w-lg space-y-6 pt-10">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight text-gray-900 drop-shadow animate-pan">
+          Ideas flow faster <br>
+          with <span class="text-orange-500">AI</span> on Your Side
+        </h1>
+        <p class="text-black pt-4 animate-pan" style="animation-delay: 0.3s;">
+          A digital hub that brings teams together to brainstorm, map ideas, and explore new possibilities, all enhanced with AI-driven insights.
+        </p>
+        <div class="flex space-x-4 pt-6">
+          <button id="signUpBtn" class="px-5 py-2 rounded-full text-white font-semibold shadow-lg glossy-btn animate-pop" style="animation-delay: 0.6s; background-color: #fa9351;">
+            Sign Up
+          </button>
+          <button id="signInBtn" class="px-5 py-2 rounded-full text-white font-semibold shadow-lg glossy-btn animate-pop" style="animation-delay: 0.8s; background-color: #fa9351;">
+            Sign In
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Lottie Animation -->
+     <dotlottie-wc
+  src="https://lottie.host/31e04745-a9f8-4bba-bad9-dba2be0b896c/lEz38W4JSC.lottie"
+  style="width: 500px;height: 500px"
+  speed="1"
+  autoplay
+  loop
+      ></dotlottie-wc>
+</div>
+
+    <!-- Explore Button -->
+    <div class="flex justify-center pb-12 relative z-10">
+      <button class="px-6 py-2 rounded-full text-white font-semibold shadow-lg glossy-btn animate-pop" style="animation-delay: 1s; background-color: #f7b05a;">
+        Explore more ▼
+      </button>
+    </div>
+  </section>
+
+  <!-- Problem Section (2nd) -->
+  <section style="background: radial-gradient(circle at 50% 50%, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full py-20">
+    <div class="container mx-auto px-6 pb-12">
+   
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Main Heading -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-800  px-2 py-3">
+            The Problem with Ideas Today!
+          </h1>
+        </div>
+
+        <!-- Content Section -->
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          
+          <!-- Left Side - Lottie -->
+          <div class="flex justify-start ">
+            <dotlottie-wc 
+  src="https://lottie.host/83826f24-d5b0-4848-b594-9bc2662fb6a3/a165UqH5ZV.lottie" 
+  style="width: 500px; height: 500px;" 
+  speed="1" 
+  autoplay 
+  loop>
+</dotlottie-wc>
+          </div>
+
+          <!-- Right Side - Content -->
+          <div class="space-y-8">
+            <p class="text-xl text-gray-700 font-medium text-center md:text-left">
+              Great ideas often get lost, scattered, or forgotten.
+            </p>
+
+            <!-- Problem List -->
+            <ul class="space-y-4 text-gray-700">
+              <li class="flex items-start">
+                <span class="text-2xl mr-3">•</span>
+                <span class="text-lg">No clear way to organize thoughts.</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-2xl mr-3">•</span>
+                <span class="text-lg">Hard to find like-minded collaborators.</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-2xl mr-3">•</span>
+                <span class="text-lg">Existing tools feel too basic or too complex.</span>
+              </li>
+            </ul>
+
+            <!-- Solution Statement -->
+            <div class="bg-white bg-opacity-50 rounded-lg p-6 border-l-4 border-yellow-400">
+              <div class="flex items-start">
+                <span class="text-2xl mr-3">💡</span>
+                <p class="text-lg text-gray-700 font-medium">
+                  Brainwave Hub makes brainstorming smarter, fun, and connected.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+  </section>
+  <!-- How It Works Section (3rd) -->
+  <section style="background: linear-gradient(135deg, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full py-20 pt-28">
+    <div class="container mx-auto px-6">
+      <div class="max-w-4xl mx-auto text-center space-y-8">
+        
+        <!-- Heading -->
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 text-left">
+          How Brainwave Hub works?
+        </h2>
+        
+        <!-- Description -->
+        <p class="text-lg text-black-700 leading-relaxed text-left">
+          Brainstorming starts with an idea. Add sub-ideas, explore different directions, and refine your vision with the help of AI, mind maps, and a vibrant community. With easy-to-use features, you’ll never lose track of your creativity.
+        </p>
+        
+        <!-- Image -->
+        <div class="flex justify-center pt-6">
+          <img src="./assets/image1.png" alt="How Brainwave Hub Works "  >
+        </div>
+      </div>
+    </div>
+  </section>
+   
+    <!-- Bring Ideas to Life Section (4th) -->
+  <section style="background: linear-gradient(135deg, #f4f0f5, #ffd3ee, #ffbbe5); "  class="w-full relative h-[100px] md:h-[600px]" >
+    <!-- Background Image -->
+    <img src="./assets/image2.png" height="50px" alt="Bring Your Ideas to Life" class="absolute top-0 left-0 w-full h-[780px] md:h-[780px] object-cover">
+
+   
+ <div class="relative z-10 w-full h-full flex flex-col justify-center px-6 md:px-20 text-left max-w-4xl mx-auto pt-20">
+    <!-- Heading -->
+    <h2 class="text-5xl md:text-7xl font-bold mb-6 text-black drop-shadow-lg ">
+      Bring Your Ideas to Life
+    </h2>
+
+    <!-- Bullet Points -->
+    <ul class="space-y-4 text-xl md:text-2xl text-black drop-shadow-lg max-w-2xl ">
+      <li class="flex items-left justify-center">
+        <span class="text-orange-400 text-3xl mr-3 text-left">✔</span>
+        <span><strong>Visualize →</strong> Map and organize your thoughts beautifully</span>
+      </li>
+      <li class="flex  justify-center">
+        <span class="text-orange-400 text-3xl mr-3">✔</span>
+        <span><strong>Collaborate →</strong> Connect with like-minded innovators around the globe</span>
+      </li>
+      <li class="flex  justify-center">
+        <span class="text-orange-400 text-3xl mr-3">✔</span>
+        <span><strong>Enhance →</strong> Get AI-powered suggestions that take your ideas further</span>
+      </li>
+      <li class="flex  justify-center">
+        <span class="text-orange-400 text-3xl mr-3">✔</span>
+        <span><strong>Share →</strong> Turn brainstorming into real projects and share with the world</span>
+      </li>
+    </ul>
+  </div>
+  
+  </section>
+<!-- Our Key Features Section -->
+ 
+<section style="background: radial-gradient(circle at 50% 50%, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full ">
+    <div class="pb-20 py-40 px-20"></div>
+  <div class="container mx-auto px-6 text-center max-w-6xl space-y-8  ">
+    
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 ">
+      Our Key Features
+    </h2>
+    
+    <!-- Description -->
+    <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+      A collaborative digital platform that empowers users to brainstorm, solve creative challenges, and organize ideas in a fun, structured, and intelligent way. It has the following key features to ensure global connectivity and creativity.
+    </p>
+    
+    <!-- Feature Cards -->
+    <div class="grid md:grid-cols-3 gap-8 pt-12 pb-0 flex justify-center">
+        <!-- Card 1 -->
+      <div class="relative bg-white bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+        <img src="./assets/icon1.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4 whitespace-nowrap text-center">Session Management</h3>
+        <p class="text-gray-700 text-base">
+          Quickly create or join brainstorming sessions tailored to user needs.
+        </p>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class=" relative bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+         <img src="./assets/icon2.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4  whitespace-nowrap text-center">Real Time Collaboration</h3>
+        <p class="text-gray-700 text-base">
+          Engage in live chat and idea sharing with minimal latency, enabling seamless communication.
+        </p>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class=" relative bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+         <img src="./assets/icon3.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4  whitespace-nowrap text-center">AI Powered Idea Suggestion</h3>
+        <p class="text-gray-700 text-base">
+          Uncover meaningful connections between ideas through AI-generated suggestions.
+        </p>
+      </div>
+      
+    </div>
+  </div>
+  <div class="pb-20 py-20"></div>
+</section>
+<section style="background: radial-gradient(circle at 0% 0%, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full ">
+    <div class="pb-12 py-12 px-12"></div>
+  <div class="container mx-auto px-6 text-center max-w-6xl space-y-8  ">
+    
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 ">
+      
+    </h2>
+    
+    <!-- Description -->
+    <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+    </p>
+    
+    <!-- Feature Cards -->
+    <div class="grid md:grid-cols-3 gap-8 pt-12 pb-0 flex justify-center">
+        <!-- Card 1 -->
+      <div class="relative bg-white bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+        <img src="./assets/icon4.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4 whitespace-nowrap text-center">Voting and Feedback</h3>
+        <p class="text-gray-700 text-base">
+           Collect opinions and ratings from participants to prioritize the best ideas.
+        </p>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class=" relative bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+         <img src="./assets/icon5.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4  whitespace-nowrap text-center">Mind Mapping</h3>
+        <p class="text-gray-700 text-base">
+          Visualize and organize ideas with interactive mind maps.
+        </p>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class=" relative bg-opacity-5 rounded-xl p-6 shadow-[0_15px_60px_rgba(0,0,0,0.9)] flex flex-col min-h-[250px] max-w-[290px] w-full animate-on-scroll">
+         <img src="./assets/icon6.png" alt="Icon" class="absolute -top-2 -left-2 object-contain " width="70px" height="70px">
+        <div style="padding: 20px;"></div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4  whitespace-nowrap text-center">Session Summaries</h3>
+        <p class="text-gray-700 text-base">
+          Automatically generate clear summaries of brainstorming sessions.
+        </p>
+      </div>
+      
+    </div>
+  </div>
+  <div class="pb-20 py-20"></div>
+</section>
+<!-- Why Our Platform Section -->
+<section style="background: radial-gradient(circle at 50% 50%, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full py-12">
+  <div class="container mx-auto px-6 max-w-6xl">
+    
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-12">
+      Why Our Platform?
+    </h2>
+    
+    <!-- Content Grid -->
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Left: Lottie Animation -->
+      <div class="flex justify-center md:justify-start -ml-10">
+        <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+        <dotlottie-wc src="https://lottie.host/3ed4450b-13f2-4562-b9dd-4b515ae8ec2f/uy6lUdnU4v.lottie" 
+                       style="width: 500px; height: 500px;" autoplay loop>
+        </dotlottie-wc>
+      </div>
+      
+      <!-- Right: Text & Bullets -->
+      <div class="space-y-6">
+        <p class="text-lg md:text-xl text-gray-700">
+          BrainWave Hub is a collaborative creativity platform that helps individuals and teams brainstorm, map ideas, and tackle challenges together. Unlike traditional tools, it integrates AI-powered insights to spark fresh perspectives, making every session more engaging and productive.
+        </p>
+
+        <!-- Bullets -->
+        <ul class="space-y-4">
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">1</span>
+            <span class="text-gray-700 text-lg">Real-time brainstorming (public or private)</span>
+          </li>
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">2</span>
+            <span class="text-gray-700 text-lg">Idea ownership with history</span>
+          </li>
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">3</span>
+            <span class="text-gray-700 text-lg">Smart summaries of sessions</span>
+          </li>
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">4</span>
+            <span class="text-gray-700 text-lg">Upvotes & feedback from peers</span>
+          </li>
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">5</span>
+            <span class="text-gray-700 text-lg">AI idea linking for new insights</span>
+          </li>
+          <li class="flex items-start space-x-4">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white font-bold">6</span>
+            <span class="text-gray-700 text-lg">Mind maps to visualize thoughts</span>
+          </li>
+        </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+<!-- Ready to Brainstorm Section -->
+<section style="background: radial-gradient(circle at 0% 0%, #f4f0f5, #ffd3ee, #ffbbe5);" class="w-full py-20">
+  <div class="container mx-auto px-6 max-w-4xl text-center space-y-6">
+
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl pb-8 text-gray-800">
+      Ready to <span class="text-[#de804a]">brainstorm</span> smarter, faster, and globally?
+    </h2>
+
+    <!-- Bold Subtext -->
+    <p class="text-2xl md:text-2xl pb-5 font-bold text-gray-700">
+      Join the hub where creativity has no limits.
+    </p>
+
+    <!-- Button -->
+    <button id="signUpBtn" class="px-6 py-3 rounded-full text-black font-bold shadow-lg glossy-btn " style="background-color: #fa9351;">
+      Get Started
+    </button>
+<div class="pb-10 pt-10"></div>
+    <!-- Bottom Icon & Footer Text -->
+    <div class="pt-16 space-y-2">
+      <!-- Icon / Logo -->
+      <div class="flex items-center justify-center space-x-2 pb-5">
+        <div class="w-6 h-6 bg-orange-500 rotate-45 rounded-sm shadow-md"></div>
+        <span class="font-bold text-lg">Brainwave Hub</span>
+      </div>      
+      <!-- Footer Text -->
+      <div class="grid grid-cols-[1fr_2fr_1fr] items-center w-full text-gray-600 text-sm max-w-4xl px-4">
+        <!-- Left -->
+        <div class="flex justify-start space-x-4 pr-200">
+          <span>About</span>
+          <span>Solutions</span>
+        </div>
+
+        <!-- Center -->
+        <div class="flex justify-center">
+          <span class="text-center">
+            Where creativity meets technology, turning individual ideas into collective innovations.
+          </span>
+        </div>
+        
+
+        <!-- Right -->
+        <div class="flex justify-end space-x-4 px-200">
+            
+          <span>Pricing</span>
+          <span>Resources</span>
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.animate-on-scroll');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('animate-rise');
+        observer.unobserve(entry.target); // Animate once
+      }
+    });
+  }, { threshold: 0.3 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+</section>
+</main>
+</body>
+</html>

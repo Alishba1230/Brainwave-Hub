@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainstorming Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <style>
+    /* Spinner animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class=" text-gray-800" style="background-color: #fdf2fa;">
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    
+    <!-- Header -->
+<header class="mb-6">
+  <h1 class="text-2xl font-bold text-gray-800">Innovative Green Tech Solutions for Urban Sustainability</h1>
+  <p class="text-gray-600">
+    Collaborative brainstorming session on renewable energy, sustainable living, and eco-friendly urban practices — 
+    <span class="font-medium">21 Sept 2025</span>
+  </p>
+  <div class="flex flex-wrap gap-2 mt-2">
+    <span class="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded">#GreenTech</span>
+    <span class="px-2 py-1 text-xs bg-pink-100 text-pink-700 rounded">#Sustainability</span>
+  </div>
+</header>
+ <div id="loader" class="flex justify-center items-center h-24">
+      <div class="w-10 h-10 border-4 border-pink-200 border-t-pink-600 rounded-full animate-spin"></div>
+    </div>
+<!-- Mind Map Section -->
+<section class="stats mb-8 hidden">
+  <h2 class="text-xl font-semibold text-gray-800 mb-3">Mind Map Overview</h2>
+  <img src="./assets/image 9.png" alt="Mind Map" class="w-full rounded-2xl shadow" />
+</section>
+
+<!-- Main Grid (insights + clusters + engagement etc.) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- your cards here -->
+</div>
+<script>setTimeout(() => {
+      document.getElementById("loader").style.display = "none"; // hide spinner
+      document.querySelectorAll('.stats').forEach(el => {
+  el.classList.remove("hidden");
+}); // show stats
+    }, 3000);</script>
+</body>
+</html>
+

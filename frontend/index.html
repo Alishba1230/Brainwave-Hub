@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainstorm Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script defer src="script.js"></script>
+    <style>
+        .hidden { display: none; }
+        .section { margin: 20px 0; }
+        button, input, textarea { margin: 5px; }
+        ul { list-style-type: none; padding: 0; }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <h1>Brainstorm Platform</h1>
+        <nav id="nav">
+            <button id="homeBtn">Home</button>
+            <button id="dashboardBtn" class="hidden">Dashboard</button>
+            <button id="mySessionsBtn" class="hidden">My Sessions</button>
+            <button id="publicSessionsBtn" class="hidden">Public Sessions</button>
+            <button id="logoutBtn" class="hidden">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="section">
+            <button id="signInBtn">Sign In</button>
+            <button id="signUpBtn">Sign Up</button>
+
+            <!-- Sign In Form -->
+            <div id="signInForm" class="hidden">
+                <h2>Sign In</h2>
+                <input type="email" id="signInEmail" placeholder="Email" required>
+                <input type="password" id="signInPassword" placeholder="Password" required>
+                <button id="submitSignIn">Submit</button>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signUpForm" class="hidden">
+                <h2>Sign Up</h2>
+                <input type="text" id="signUpName" placeholder="Name" required>
+                <input type="email" id="signUpEmail" placeholder="Email" required>
+                <input type="password" id="signUpPassword" placeholder="Password" required>
+                <input type="tel" id="signUpPhone" placeholder="Phone (e.g., +1234567890)" required>
+                <button id="submitSignUp">Submit</button>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section hidden">
+            <h2>Dashboard</h2>
+            <button id="createPrivateSession">Create Private Session</button>
+            <button id="createPublicSession">Create Public Session</button>
+
+            <div id="mySessionsList">
+                <h3>My Sessions</h3>
+                <ul id="mySessions"></ul>
+            </div>
+
+            <div id="publicSessionsList">
+                <h3>Public Sessions</h3>
+                <ul id="publicSessions"></ul>
+            </div>
+        </section>
+
+        <!-- Session Page -->
+        <section id="sessionPage" class="section hidden">
+            <h2>Session: <span id="sessionTitle"></span></h2>
+            <div id="ideaForm">
+                <input type="text" id="ideaTitle" placeholder="Idea Title" required>
+                <textarea id="ideaDescription" placeholder="Idea Description" required></textarea>
+                <button id="submitIdea">Submit Idea</button>
+            </div>
+            <div id="ideasList"></div>
+
+            <div id="commentSection" class="hidden">
+                <input type="text" id="commentInput" placeholder="Add a comment">
+                <button id="submitComment">Comment</button>
+                <div id="comments"></div>
+            </div>
+
+            <div id="refineSection" class="hidden">
+                <input type="text" id="refinedIdea" placeholder="Refined Idea">
+                <textarea id="refinedDescription" placeholder="Refinement Description"></textarea>
+                <button id="submitRefine">Refine Idea</button>
+            </div>
+
+            <button id="upvoteBtn" class="hidden">Upvote</button>
+        </section>
+
+        <!-- My Sessions Page -->
+        <section id="mySessionsPage" class="section hidden">
+            <h2>My Sessions</h2>
+            <ul id="mySessionsDetailed"></ul>
+        </section>
+
+        <!-- Public Sessions Page -->
+        <section id="publicSessionsPage" class="section hidden">
+            <h2>Public Sessions</h2>
+            <ul id="publicSessionsDetailed"></ul>
+        </section>
+    </main>
+</body>
+</html>

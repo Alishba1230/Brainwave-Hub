@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brainstorm Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .sidebar-link:hover {
+      background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5) !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body class="bg-[white] font-sans" style="background: radial-gradient(circle at 50% 50%, #f4f0f5, #ffd3ee, #ffbbe5);">
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 text-gray-800 flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center gap-3 p-6">
+          <div>
+            <h2 class="font-bold text-2xl" id="userName">Sarah</h2>
+            <p class="text-sm font-semibold" id="userEmail">sarah@email.com</p>
+          </div>
+        </div>
+        <nav class="mt-6 space-y-2">
+          <a href="#" id="dashboardBtn" class="sidebar-link flex items-center gap-3 px-6 py-3 rounded-lg font-bold" >
+            <i class="fas fa-th-large w-5 h-5"></i>
+            Dashboard
+          </a>
+          <a href="#" id="mySessionsBtn" class="sidebar-link flex items-center gap-3 px-6 py-3 rounded-lg font-bold text-white" , style="background: linear-gradient(135deg, #ffffff, #fa8ed1, #f4f0f5) !important;">
+            <i class="fas fa-users w-5 h-5"></i>
+            My Session
+          </a>
+          <a href="#" id="publicSessionsBtn" class="sidebar-link flex items-center gap-3 px-6 py-3 rounded-lg font-bold ">
+            <i class="fas fa-search w-5 h-5"></i>
+            Explore
+          </a>
+          <a href="#" id="logoutBtn" class="sidebar-link flex items-center gap-3 px-6 py-3 rounded-lg font-bold">
+            <i class="fas fa-users w-5 h-5"></i>
+            Profile
+          </a>
+          <a href="#" id="logoutBtn" class="sidebar-link flex items-center gap-3 px-6 py-3 rounded-lg font-bold">
+            <i class="fas fa-sign-out-alt w-5 h-5"></i>
+            Logout
+          </a>
+        </nav>
+      </div>
+      <div class="m-4 p-4 rounded-lg text-sm text-white" style="background: linear-gradient(135deg, #ffffff, #f7b05a, #fd9d2e) !important;">
+        <p class="font-semibold">Quick Stats</p>
+        <p>Active Sessions: <span class="font-bold" id="activeSessions">3</span></p>
+        <p>This Week: <span class="font-bold" id="ideasThisWeek">12 Ideas</span></p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto rounded-3xl shadow m-4 bg-white">
+      <!-- Header -->
+      <h1 class="text-3xl font-bold mb-2">My Sessions</h1>
+      
+
+      <!-- Search Bar -->
+     
+
+      <!-- Sessions Grid -->
+      <div id="mySessionsDetailed" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Session cards will be dynamically populated here -->
+      </div>
+    </main>
+  </div>
+</body>
+</html>

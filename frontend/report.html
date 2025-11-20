@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainstorming Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Spinner animation */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class=" text-gray-800" style="background-color: #fdf2fa;">
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold">Innovative Green Tech Solutions for Urban Sustainability</h1>
+        <p class="text-gray-600 text-sm">
+          Collaborative brainstorming session on renewable energy, sustainable living, and eco-friendly urban practices — 
+          <span class="font-semibold">21 Sept 2025</span>
+        </p>
+        <div class="flex gap-2 mt-2">
+          <span class="px-2 py-1 text-xs bg-green-100 text-green-700 rounded">#GreenTech</span>
+          <span class="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded">#Sustainability</span>
+        </div>
+      </div>
+      <div class="flex gap-2">
+   
+      </div>
+    </div>
+    <div id="loader" class="flex justify-center items-center h-24">
+      <div class="w-10 h-10 border-4 border-pink-200 border-t-pink-600 rounded-full animate-spin"></div>
+    </div>
+
+    <!-- Stats -->
+    <div  class="stats grid grid-cols-2 sm:grid-cols-4 gap-4 hidden">
+      <div class="bg-white p-4 rounded-2xl shadow">
+        <p class="text-sm text-gray-500">Total Ideas</p>
+        <p class="text-2xl font-semibold">15</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow">
+        <p class="text-sm text-gray-500">Refinements</p>
+        <p class="text-2xl font-semibold">10</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow">
+        <p class="text-sm text-gray-500">Comments</p>
+        <p class="text-2xl font-semibold">25</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow">
+        <p class="text-sm text-gray-500">Votes Cast</p>
+        <p class="text-2xl font-semibold">20</p>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div  class="stats grid md:grid-cols-3 gap-6 items-start hidden">
+      <!-- Participation Insights -->
+      <div class="bg-white p-6 rounded-2xl shadow md:col-span-2">
+        <h2 class="text-lg font-semibold mb-4">Participation Insights</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="h-60">
+            <canvas id="barChart"></canvas>
+          </div>
+          <div class="h-60">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+        <div class="mt-4 flex justify-between text-sm text-gray-600">
+          <p><span class="font-semibold">Most Active Contributor:</span> Ayesha — 5 ideas, 8 comments</p>
+          <p><span class="font-semibold">Top Keywords:</span> solar: 10, energy: 8, farming: 6, waste: 5</p>
+        </div>
+      </div>
+
+      <!-- Mind Map Clusters -->
+      <div class="bg-white p-6 rounded-2xl shadow self-start">
+        <h2 class="text-lg font-semibold mb-4">Mind Map Clusters</h2>
+        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+          <li><span class="font-semibold">Cluster A:</span> Solar Energy (Ideas 1,2,6,7,12)</li>
+          <li><span class="font-semibold">Cluster B:</span> Waste-to-Energy (Ideas 5,10,15)</li>
+          <li><span class="font-semibold">Cluster C:</span> Urban Farming (Ideas 4,9,14)</li>
+          <li><span class="font-semibold">Cluster D:</span> AI/Tech Optimization (Ideas 3,8,11,13)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- AI Insights + Top Ideas -->
+    <div  class="stats grid md:grid-cols-3 gap-6 hidden">
+      <div class="bg-white p-6 rounded-2xl shadow md:col-span-2">
+        <h2 class="text-lg font-semibold mb-4">Ideas & Engagement</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="p-2">ID</th>
+                <th class="p-2">Idea</th>
+                <th class="p-2">Author</th>
+                <th class="p-2">Votes</th>
+                <th class="p-2">Comments</th>
+                <th class="p-2">Refinements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t">
+                <td class="p-2">1</td>
+                <td class="p-2">Install solar panels on govt. rooftops</td>
+                <td class="p-2">Ayesha</td>
+                <td class="p-2">4</td>
+                <td class="p-2">3</td>
+                <td class="p-2">1</td>
+              </tr>
+              <tr class="border-t">
+                <td class="p-2">2</td>
+                <td class="p-2">Community solar farms</td>
+                <td class="p-2">Hamza</td>
+                <td class="p-2">6</td>
+                <td class="p-2">5</td>
+                <td class="p-2">2</td>
+              </tr>
+              <tr class="border-t">
+                <td class="p-2">3</td>
+                <td class="p-2">AI for smart home energy optimization</td>
+                <td class="p-2">Fatima</td>
+                <td class="p-2">3</td>
+                <td class="p-2">2</td>
+                <td class="p-2">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h2 class="text-lg font-semibold mb-4">AI Linked Insights (auto-generated)</h2>
+          <ul class="list-disc list-inside text-sm space-y-1 text-gray-700">
+            <li><span class="font-semibold">Hybrid Solar Grid —</span> Combine rooftop & community farms for resilience.</li>
+            <li><span class="font-semibold">Integrated EV Ecosystem —</span> Link electric buses with solar charging & shared EV programs.</li>
+            <li><span class="font-semibold">Compost & Biogas Integration —</span> Pair biogas with compost hubs for fertilizer.</li>
+            <li><span class="font-semibold">AI Grid Exchange —</span> Decentralized AI-managed neighborhood balancing.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h2 class="text-lg font-semibold mb-4">Top Voted Ideas</h2>
+          <ol class="list-decimal list-inside text-sm space-y-1 text-gray-700">
+            <li>Community Solar Farms (6 votes)</li>
+            <li>Vertical Farming (5 votes)</li>
+            <li>Community Composting Hubs (4 votes)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Votes Timeline -->
+    <div  class="stats bg-white p-6 rounded-2xl shadow hidden">
+      <h2 class="text-lg font-semibold mb-4">Votes & Activity Timeline</h2>
+      <div class="h-40">
+        <canvas id="lineChart"></canvas>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">Timestamps (mins): [10,30,50,70] — Votes cumulative: [2,8,15,20]</p>
+    </div>
+
+    <!-- Footer -->
+    <div  class="stats flex justify-between items-center text-xs text-gray-500 hidden">
+      <p>Session Duration: 1 hr 20 mins</p>
+      <p>Export Options: PDF | CSV | JSON</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Colors from screenshot
+    const colors = ["#f87171", "#60a5fa", "#34d399", "#fbbf24", "#a78bfa"];
+
+    // Bar Chart
+    new Chart(document.getElementById("barChart"), {
+      type: "bar",
+      data: {
+        labels: ["Ayesha", "Hamza", "Fatima", "Bilal", "Sara"],
+        datasets: [
+          { label: "Ideas", data: [5, 3, 2, 2, 3], backgroundColor: colors[0] },
+          { label: "Comments", data: [8, 5, 4, 3, 5], backgroundColor: colors[1] },
+          { label: "Refinements", data: [3, 2, 1, 2, 2], backgroundColor: colors[2] },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+      },
+    });
+
+    // Pie Chart
+    new Chart(document.getElementById("pieChart"), {
+      type: "pie",
+      data: {
+        labels: ["Ayesha", "Hamza", "Fatima", "Bilal", "Sara"],
+        datasets: [{ data: [16, 10, 7, 6, 10], backgroundColor: colors }],
+      },
+      options: {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+      },
+    });
+
+    // Line Chart
+    new Chart(document.getElementById("lineChart"), {
+      type: "line",
+      data: {
+        labels: ["10", "30", "50", "70"],
+        datasets: [
+          {
+            label: "Cumulative Votes",
+            data: [2, 8, 15, 20],
+            borderColor: colors[4],
+            backgroundColor: colors[4],
+            tension: 0.4,
+            fill: false,
+          },
+          {
+            label: "Cumulative Comments",
+            data: [4, 10, 18, 25],
+            borderColor: colors[0],
+            backgroundColor: colors[0],
+            tension: 0.4,
+            fill: false,
+          },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+      },
+    });
+
+     setTimeout(() => {
+      document.getElementById("loader").style.display = "none"; // hide spinner
+      document.querySelectorAll('.stats').forEach(el => {
+  el.classList.remove("hidden");
+}); // show stats
+    }, 3000);
+  </script>
+</body>
+</html>
